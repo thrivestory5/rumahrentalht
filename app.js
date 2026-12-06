@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rumah Rental HT (Bams Communication) - Interactive Logic
+   Rumah Rental HT - Interactive Logic
    ========================================================================== */
 
 (function () {
@@ -107,7 +107,7 @@
         : '• Belum memilih unit (mohon info rekomendasi)';
 
     const lines = [
-      'Halo *Rumah Rental HT (Bams Communication)*,',
+      'Halo *Rumah Rental HT*,',
       'Saya ingin cek stok & penawaran harga sewa:',
       '',
       `*Nama / EO:* ${name}`,

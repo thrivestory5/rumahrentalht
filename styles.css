@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rumah Rental HT (Bams Communication) - Mobile-First Stylesheet
+   Rumah Rental HT - Mobile-First Stylesheet
    ========================================================================== */
 
 :root {
@@ -228,9 +228,12 @@ textarea {
   min-width: 0;
 }
 
-.brand-logo {
-  width: 40px;
-  height: 40px;
+.brand-logo-img {
+  height: 44px;
+  width: auto;
+  max-width: 175px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
   flex-shrink: 0;
 }
 
