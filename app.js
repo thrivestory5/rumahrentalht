@@ -82,11 +82,22 @@
     const crewVal = crewOption ? crewOption.value : 'Unit Saja';
 
     const selectedItems = [];
+    let pricedSubtotalPerDay = 0;
+    let hasUnpricedItems = false;
+
     unitRows.forEach((row) => {
       const qtyInput = row.querySelector('.qty-input');
       const qty = parseInt(qtyInput ? qtyInput.value : '0', 10) || 0;
       if (qty > 0) {
-        selectedItems.push(`• ${row.dataset.unit}: ${qty} unit`);
+        const unitPrice = parseInt(row.dataset.price || '0', 10) || 0;
+        if (unitPrice > 0) {
+          const lineTotal = qty * unitPrice;
+          pricedSubtotalPerDay += lineTotal;
+          selectedItems.push(`• ${row.dataset.unit}: ${qty} unit (Rp ${lineTotal.toLocaleString('id-ID')}/hari)`);
+        } else {
+          hasUnpricedItems = true;
+          selectedItems.push(`• ${row.dataset.unit}: ${qty} unit`);
+        }
       }
     });
 
@@ -95,7 +106,7 @@
         ? selectedItems.join('\n')
         : '• Belum memilih unit (mohon info rekomendasi)';
 
-    return [
+    const lines = [
       'Halo *Rumah Rental HT (Bams Communication)*,',
       'Saya ingin cek stok & penawaran harga sewa:',
       '',
@@ -107,9 +118,31 @@
       '',
       '*Kebutuhan Unit:*',
       itemsText,
-      '',
-      'Mohon info ketersediaan & total estimasinya. Terima kasih!',
-    ].join('\n');
+    ];
+
+    if (pricedSubtotalPerDay > 0) {
+      const dayMatch = durVal.match(/^(\d+)\s+Hari$/);
+      if (dayMatch) {
+        const days = parseInt(dayMatch[1], 10);
+        const totalEstimate = pricedSubtotalPerDay * days;
+        lines.push('');
+        lines.push(
+          `*Estimasi Item Promo (${days} Hari):* Rp ${totalEstimate.toLocaleString('id-ID')}` +
+            (hasUnpricedItems ? ' (+ unit lainnya)' : '')
+        );
+      } else {
+        lines.push('');
+        lines.push(
+          `*Estimasi Item Promo / Hari:* Rp ${pricedSubtotalPerDay.toLocaleString('id-ID')}` +
+            (hasUnpricedItems ? ' (+ unit lainnya)' : '')
+        );
+      }
+    }
+
+    lines.push('');
+    lines.push('Mohon info ketersediaan & total estimasinya. Terima kasih!');
+
+    return lines.join('\n');
   }
 
   function updatePreview() {
