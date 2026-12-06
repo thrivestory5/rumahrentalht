@@ -559,6 +559,71 @@ textarea {
   color: var(--text-muted);
 }
 
+/* Promo Kampus & Sekolah Banner */
+.promo-kampus-wrap {
+  padding-block: 8px 36px;
+}
+
+.promo-kampus-card {
+  background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.promo-kampus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.promo-kampus-title {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.promo-kampus-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #dcfce7;
+}
+
+.promo-kampus-terms {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .promo-kampus-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 32px;
+  }
+
+  .promo-kampus-title {
+    font-size: 1.55rem;
+  }
+}
+
 /* Catalog Filter Tabs */
 .filter-bar {
   display: flex;
